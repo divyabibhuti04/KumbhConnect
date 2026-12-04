@@ -2,9 +2,6 @@
 ### AI-Powered Multilingual Pilgrim Assistance Platform
 
 KumbhConnect is a multilingual, AI-powered pilgrim assistance platform designed to support pilgrims attending the Nashik–Trimbakeshwar Mahakumbh 2027. The platform aims to enhance the pilgrim experience through accessible information, crowd and route visualization, AI-driven assistance, rumour reporting, and alerts.
-
-Developed as a **PBL / Minor Project** with a focus on the Agents track, KumbhConnect combines web technologies and AI services to address challenges faced by pilgrims during large-scale religious gatherings.
-
 ---
 
 ## ✨ Key Features
