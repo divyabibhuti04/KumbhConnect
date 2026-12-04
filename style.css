@@ -2356,3 +2356,157 @@ footer strong {
         font-size: 12px;
     }
 }
+
+
+/* =========================================
+   KUMBHCONNECT CROWD PAGE
+   MOBILE RESPONSIVE GRID REPAIR
+   ========================================= */
+
+@media (max-width: 900px) {
+
+    /* Force the workspace into one single column */
+    .cr-workspace {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
+        gap: 20px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* Remove the old desktop grid positions */
+    .cr-workspace > .cr-sidebar,
+    .cr-workspace > .cr-map-panel,
+    .cr-workspace > .crowd-analysis {
+        grid-column: 1 / -1;
+        grid-row: auto;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    /* Sidebar */
+    .cr-sidebar {
+        width: 100%;
+        min-width: 0;
+        padding: 18px;
+    }
+
+    /* Map panel */
+    .cr-map-panel {
+        width: 100%;
+        min-width: 0;
+        padding: 18px;
+    }
+
+    #kumbhMap {
+        width: 100%;
+        height: 400px;
+        min-height: 300px;
+    }
+
+    /* Crowd analysis */
+    .crowd-analysis {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        margin: 0;
+        padding: 20px;
+    }
+
+    /* Summary cards */
+    .analysis-summary {
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+        gap: 12px;
+    }
+
+    .analysis-card {
+        width: 100%;
+        min-width: 0;
+        padding: 18px;
+    }
+
+    .analysis-card p {
+        font-size: 14px !important;
+        line-height: 1.5;
+        overflow-wrap: break-word;
+    }
+
+    .analysis-card h3 {
+        font-size: 26px !important;
+        white-space: normal;
+    }
+
+    /* Location-wise crowd cards */
+    .crowd-analysis-list {
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+        min-width: 0;
+    }
+
+    .crowd-location-card {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* Situational awareness section */
+    .cr-crowd-section {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .cr-status-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cr-status-card {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+/* Extra adjustments for narrow mobile screens */
+@media (max-width: 500px) {
+
+    .cr-main {
+        width: 94%;
+        max-width: 100%;
+    }
+
+    .cr-heading p {
+        font-size: 16px;
+        line-height: 1.7;
+        overflow-wrap: break-word;
+    }
+
+    .cr-panel-heading h2,
+    .cr-map-topbar h2 {
+        font-size: 20px;
+    }
+
+    .cr-sidebar,
+    .cr-map-panel {
+        padding: 14px;
+    }
+
+    .crowd-analysis {
+        padding: 16px;
+    }
+
+    .analysis-heading h2 {
+        font-size: 25px;
+    }
+
+    .cr-map-legend {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .cr-selected-place {
+        width: 100%;
+        min-width: 0;
+        overflow-wrap: break-word;
+    }
+}
