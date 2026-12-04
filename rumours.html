@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Verify Rumor | KumbhConnect</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <header class="site-header">
+
+    <!-- Brand -->
+    <a href="index.html" class="brand">
+        <div class="brand-logo">ॐ</div>
+
+        <div class="brand-text">
+            <span class="brand-name">KumbhConnect</span>
+            <span class="brand-tagline">TRUSTED PILGRIM ASSISTANCE</span>
+        </div>
+    </a>
+
+    <!-- Navigation Links -->
+    <nav class="nav-links" aria-label="Main navigation">
+
+        <a href="index.html">Home</a>
+
+        <a href="crowd.html">Crowd &amp; Route</a>
+
+        <a href="rumours.html"class="active">Verify</a>
+
+        <a href="assistant.html">AI Assistant</a>
+
+        <a href="alerts.html">
+            <span class="alert-dot"></span>
+            Alerts
+        </a>
+
+    </nav>
+
+    <!-- Language Selector -->
+    <div class="language-selector">
+        <select id="languageSelect" aria-label="Select language">
+            <option value="en">🇬🇧 English</option>
+            <option value="hi">🇮🇳 हिन्दी</option>
+            <option value="mr">🇮🇳 मराठी</option>
+        </select>
+    </div>
+
+</header>
+
+    <style>
+        .rumor-page {
+            max-width: 760px;
+            margin: 60px auto;
+            padding: 30px;
+            color: #f4f1e8;
+            background: #101b35;
+            border: 1px solid #b99a5b;
+            border-radius: 18px;
+            box-sizing: border-box;
+        }
+
+        .rumor-page h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .rumor-description {
+            text-align: center;
+            color: #c7cddd;
+            margin-bottom: 28px;
+        }
+
+        #rumorText {
+            width: 100%;
+            min-height: 180px;
+            padding: 16px;
+            box-sizing: border-box;
+            border-radius: 10px;
+            border: 1px solid #52617d;
+            background: #0b1326;
+            color: #ffffff;
+            font: inherit;
+            resize: vertical;
+        }
+
+        #rumorText:focus {
+            outline: 2px solid #d4b46a;
+            border-color: #d4b46a;
+        }
+
+        .rumor-actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 22px;
+        }
+
+        .rumor-button {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .voice-button {
+            background: #263755;
+            color: #ffffff;
+            border: 1px solid #d4b46a;
+        }
+
+        .submit-button {
+            background: #d4b46a;
+            color: #101b35;
+        }
+
+        .rumor-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #voiceStatus,
+        #reportStatus {
+            text-align: center;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        #reportStatus {
+            margin-top: 20px;
+        }
+
+        .rumor-note {
+            text-align: center;
+            color: #c7cddd;
+            font-size: 13px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .rumor-page {
+                margin: 24px 14px;
+                padding: 20px;
+            }
+
+            .rumor-actions {
+                flex-direction: column;
+            }
+
+            .rumor-button {
+                width: 100%;
+
+
+            }
+
+        }
+        /* Common verification result panel */
+.check-status {
+    margin: 22px 0 12px;
+    padding: 15px 20px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.6;
+    transition: all 0.25s ease;
+}
+
+.check-status:empty {
+    display: none;
+}
+
+/* Verified - Green */
+.check-status.status-verified {
+    background: rgba(34, 197, 94, 0.12);
+    border-color: #22c55e;
+    color: #86efac;
+}
+
+/* False - Red */
+.check-status.status-false {
+    background: rgba(239, 68, 68, 0.12);
+    border-color: #ef4444;
+    color: #fca5a5;
+}
+
+/* Pending verification - Yellow */
+.check-status.status-pending {
+    background: rgba(234, 179, 8, 0.12);
+    border-color: #eab308;
+    color: #fde047;
+}
+
+/* No match found - Blue */
+.check-status.status-not-found {
+    background: rgba(59, 130, 246, 0.12);
+    border-color: #3b82f6;
+    color: #93c5fd;
+}
+
+
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+
+    <main class="rumor-page">
+
+        <h1>Verify Rumor</h1>
+
+        <p class="rumor-description">
+            Heard something suspicious? Report it for official verification
+        </p>
+
+        <form id="rumorForm">
+
+            <label for="rumorText" class="rumor-label">Rumor or suspicious message</label>
+
+            <textarea
+                id="rumorText"
+                name="rumorText"
+                placeholder="Paste or type the rumor here..."
+                maxlength="5000"
+                required
+            ></textarea>
+
+
+   <div class="rumor-actions">
+    <button type="button" class="rumor-button voice-button" id="voiceButton">
+        🎙 Speak Your Rumor
+    </button>
+
+    <button type="button" class="rumor-button" id="checkRumorButton">
+        Check Rumor Status
+    </button>
+
+    <button type="submit" class="rumor-button submit-button" id="submitButton">
+        Submit Report
+    </button>
+</div>
+
+        <p id="voiceStatus" aria-live="polite"></p>
+
+            <p id="reportStatus" role="status" aria-live="polite"></p>
+            <p id="checkStatus" class="check-status" role="status" aria-live="polite"></p>
+
+        </form>
+
+       <p class="rumor-note" data-translate="report-note">
+    Reports are submitted for review. Submission does not confirm
+    whether a rumor is true or false.
+    </p>
+
+    </main>
+
+    <script>
+        const rumorForm = document.getElementById("rumorForm");
+        const rumorText = document.getElementById("rumorText");
+        const voiceButton = document.getElementById("voiceButton");
+        const submitButton = document.getElementById("submitButton");
+        const voiceStatus = document.getElementById("voiceStatus");
+        const reportStatus = document.getElementById("reportStatus");
+        const checkButton = document.getElementById("checkRumorButton");
+        const checkStatus = document.getElementById("checkStatus");
+
+
+        // Voice input support varies by browser.
+        const SpeechRecognition =
+            window.SpeechRecognition ||
+            window.webkitSpeechRecognition;
+
+        let recognition = null;
+        let isListening = false;
+
+        if (SpeechRecognition) {
+            recognition = new SpeechRecognition();
+            recognition.lang = "en-IN";
+            recognition.continuous = true;
+            recognition.interimResults = true;
+
+            let savedText = "";
+
+            recognition.onstart = () => {
+                isListening = true;
+                savedText = rumorText.value.trim();
+                voiceButton.textContent = "⏹ Stop Speaking";
+                voiceStatus.textContent = "Listening... Speak clearly.";
+            };
+
+            recognition.onresult = (event) => {
+                let transcript = "";
+
+                for (let i = 0; i < event.results.length; i++) {
+                    transcript += event.results[i][0].transcript;
+
+                    if (!event.results[i].isFinal) {
+                        transcript += " ";
+                    }
+                }
+
+                rumorText.value = [savedText, transcript.trim()]
+                    .filter(Boolean)
+                    .join(" ");
+            };
+
+            recognition.onerror = (event) => {
+                voiceStatus.textContent =
+                    "Voice input issue: " + event.error +
+                    ". You can type the rumor instead.";
+            };
+
+            recognition.onend = () => {
+                isListening = false;
+                voiceButton.textContent = "🎙 Speak Your Rumor";
+            };
+
+        } else {
+            voiceButton.disabled = true;
+            voiceStatus.textContent =
+                "Voice input is not supported in this browser. Please type your rumor.";
+        }
+
+        voiceButton.addEventListener("click", () => {
+            if (!recognition) return;
+
+            if (isListening) {
+                recognition.stop();
+            } else {
+                try {
+                    recognition.start();
+                } catch (error) {
+                    voiceStatus.textContent =
+                        "Could not start voice input. Please try again.";
+                }
+            }
+        });
+
+        rumorForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const rumor = rumorText.value.trim();
+
+            if (!rumor) {
+                reportStatus.textContent = "Please enter a rumor first.";
+                return;
+            }
+
+            submitButton.disabled = true;
+            reportStatus.textContent = "Submitting your report...";
+
+            try {
+                const response = await fetch("/api/rumors", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ rumor })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Submission failed.");
+                }
+
+                reportStatus.textContent =
+    translateCrowdText("Report submitted successfully. Reference ID:") +
+    " " +
+    translateCrowdText(String(data.reportId)) +
+    ". " +
+    translateCrowdText("Your report is awaiting review.");
+                rumorText.value = "";
+
+            } catch (error) {
+                reportStatus.textContent =
+                    error.message === "Failed to fetch"
+                        ? "Unable to reach the server. Please check that KumbhConnect is running."
+                        : error.message;
+
+            } finally {
+                submitButton.disabled = false;
+            }
+        });
+
+
+
+// Check whether the authority has reviewed this rumor.
+checkButton.addEventListener("click", async () => {
+    const rumor = rumorText.value.trim();
+
+    if (!rumor) {
+        checkStatus.textContent =
+            "Please enter or paste the rumor you want to check.";
+        return;
+    }
+
+    checkButton.disabled = true;
+    checkStatus.textContent = "Checking authority records...";
+
+    try {
+            const response = await fetch("/api/rumors/check", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ rumor })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Could not check the rumor.");
+        }
+
+
+
+checkStatus.className = "check-status";
+
+if (!data.matched) {
+    checkStatus.classList.add("status-not-found");
+} else if (data.status === "Verified") {
+    checkStatus.classList.add("status-verified");
+} else if (data.status === "False") {
+    checkStatus.classList.add("status-false");
+} else {
+    checkStatus.classList.add("status-pending");
+}
+
+// Translate the verification message
+console.log("Selected language:", localStorage.getItem("kumbhLanguage"));
+console.log("Backend message:", data.message);
+
+checkStatus.textContent = translateCrowdText(data.message);
+
+// Translate the authority note label
+if (data.matched && data.explanation) {
+    checkStatus.textContent +=
+        " " + translateCrowdText("Authority note:") +
+        " " + data.explanation;
+}
+
+    } catch (error) {
+        checkStatus.textContent =
+            error.message === "Failed to fetch"
+                ? "Unable to reach the server. Please try again."
+                : error.message;
+    } finally {
+        checkButton.disabled = false;
+    }
+});
+
+
+    </script>
+    <script src="translations.js"></script>
+
+</body>
+</html>

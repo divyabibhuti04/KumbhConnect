@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rumor Review Dashboard | KumbhConnect</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 16px;
+            background: #0b1326;
+            color: #f4f1e8;
+            font-family: Arial, sans-serif;
+        }
+
+        .dashboard {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #d4b46a;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #c7cddd;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .summary-card {
+            background: #101b35;
+            border: 1px solid #34415c;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .summary-card p {
+            color: #c7cddd;
+            margin: 0 0 12px;
+        }
+
+        .summary-card h2 {
+            margin: 0;
+            color: #d4b46a;
+            font-size: 30px;
+        }
+
+        .reports {
+            display: grid;
+            gap: 18px;
+        }
+
+        .report-card {
+            background: #101b35;
+            border: 1px solid #34415c;
+            border-radius: 12px;
+            padding: 22px;
+            overflow-wrap: anywhere;
+        }
+
+        .report-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .report-id {
+            color: #d4b46a;
+            font-weight: bold;
+        }
+
+        .status {
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: #293650;
+            font-size: 13px;
+        }
+
+        .report-text {
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .report-date {
+            color: #aeb8cb;
+            font-size: 13px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        button {
+            border: none;
+            border-radius: 7px;
+            padding: 11px 15px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .verified {
+            background: #d4b46a;
+            color: #101b35;
+        }
+
+        .false-report {
+            background: #8c4148;
+            color: white;
+        }
+
+        .pending {
+            background: #293650;
+            color: white;
+            border: 1px solid #64718a;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        #pageMessage {
+            color: #d4b46a;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 600px) {
+            .summary {
+                grid-template-columns: 1fr;
+            }
+
+            .report-card {
+                padding: 16px;
+            }
+        }
+        .logout-btn {
+    margin-top: 16px;
+    padding: 10px 22px;
+    border: 1px solid #d9b96e;
+    border-radius: 8px;
+    background: transparent;
+    color: #e2c47b;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.logout-btn:hover {
+    background: #d9b96e;
+    color: #0b1c30;
+}
+    </style>
+</head>
+
+<body>
+    <main class="dashboard">
+
+        <header class="header">
+    <h1>Rumor Review Dashboard</h1>
+    <p>KumbhConnect · Review submitted reports</p>
+
+    <button id="logoutButton" class="logout-btn">
+        Logout ↗
+    </button>
+</header>
+
+        <section class="summary">
+            <div class="summary-card">
+                <p>Total Reports</p>
+                <h2 id="totalReports">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <p>Pending Review</p>
+                <h2 id="pendingReports">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <p>Reviewed</p>
+                <h2 id="reviewedReports">0</h2>
+            </div>
+        </section>
+
+        <p id="pageMessage" role="status">Loading reports...</p>
+
+        <section id="reportsList" class="reports"></section>
+
+    </main>
+
+    <script>
+        const reportsList = document.getElementById("reportsList");
+        const pageMessage = document.getElementById("pageMessage");
+
+        async function loadReports() {
+            pageMessage.textContent = "Loading reports...";
+            reportsList.replaceChildren();
+
+            try {
+                const response = await fetch("/api/rumors");
+
+                if (!response.ok) {
+                    throw new Error("Could not load reports.");
+                }
+
+                const data = await response.json();
+                const reports = data.reports;
+
+                document.getElementById("totalReports").textContent =
+                    reports.length;
+
+                document.getElementById("pendingReports").textContent =
+                    reports.filter(report =>
+                        report.status === "Pending Review"
+                    ).length;
+
+                document.getElementById("reviewedReports").textContent =
+                    reports.filter(report =>
+                        report.status !== "Pending Review"
+                    ).length;
+
+                if (reports.length === 0) {
+                    pageMessage.textContent = "No reports have been submitted yet.";
+                    return;
+                }
+
+                pageMessage.textContent = "";
+
+                reports.forEach(report => {
+                    const card = document.createElement("article");
+                    card.className = "report-card";
+
+                    const top = document.createElement("div");
+                    top.className = "report-top";
+
+                    const id = document.createElement("span");
+                    id.className = "report-id";
+                    id.textContent = "Report #" + report.id;
+
+                    const status = document.createElement("span");
+                    status.className = "status";
+                    status.textContent = report.status;
+
+                    top.append(id, status);
+
+                    const text = document.createElement("p");
+                    text.className = "report-text";
+                    text.textContent = report.rumor_text;
+
+                    const date = document.createElement("p");
+                    date.className = "report-date";
+                    date.textContent = "Submitted: " + report.submitted_at;
+
+                    card.append(top, text, date);
+
+                    const actions = document.createElement("div");
+                    actions.className = "actions";
+
+                    const verifiedButton = document.createElement("button");
+                    verifiedButton.className = "verified";
+                    verifiedButton.textContent = "Mark Verified";
+
+                    const falseButton = document.createElement("button");
+                    falseButton.className = "false-report";
+                    falseButton.textContent = "Mark False";
+
+                    const pendingButton = document.createElement("button");
+                    pendingButton.className = "pending";
+                    pendingButton.textContent = "Return to Pending";
+
+                    verifiedButton.addEventListener("click", () =>
+                        updateStatus(report.id, "Verified")
+                    );
+
+                    falseButton.addEventListener("click", () =>
+                        updateStatus(report.id, "False")
+                    );
+
+                    pendingButton.addEventListener("click", () =>
+                        updateStatus(report.id, "Pending Review")
+                    );
+
+                    actions.append(
+                        verifiedButton,
+                        falseButton,
+                        pendingButton
+                    );
+
+                    card.append(actions);
+                    reportsList.append(card);
+                });
+
+            } catch (error) {
+                pageMessage.textContent =
+                    "Could not load reports. Check that the server is running and the API is available.";
+            }
+        }
+
+        async function updateStatus(id, status) {
+            try {
+                const response = await fetch("/api/rumors/" + id, {
+                    method: "PATCH",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ status })
+                });
+
+                if (!response.ok) {
+                    throw new Error("Update failed.");
+                }
+
+                await loadReports();
+
+            } catch (error) {
+                pageMessage.textContent =
+                    "Could not update the report. Check the server configuration.";
+            }
+        }
+
+        loadReports();
+    </script>
+<script>
+    document.getElementById("logoutButton").addEventListener("click", async () => {
+        try {
+            const response = await fetch("/api/authority/logout", {
+                method: "POST",
+                credentials: "same-origin"
+            });
+
+            if (response.ok) {
+                window.location.replace("/authority-login.html");
+            } else {
+                alert("Logout failed. Please try again.");
+            }
+        } catch (error) {
+            alert("Unable to connect to the server.");
+        }
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,731 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ask KumbhConnect</title>
+    <link rel="stylesheet" href="style.css">
+
+    <header class="site-header">
+
+    <!-- Brand -->
+    <a href="index.html" class="brand">
+        <div class="brand-logo">ॐ</div>
+
+        <div class="brand-text">
+            <span class="brand-name">KumbhConnect</span>
+            <span class="brand-tagline">TRUSTED PILGRIM ASSISTANCE</span>
+        </div>
+    </a>
+
+    <!-- Navigation Links -->
+    <nav class="nav-links" aria-label="Main navigation">
+
+        <a href="index.html">Home</a>
+
+        <a href="crowd.html">Crowd &amp; Route</a>
+
+        <a href="rumours.html">Verify</a>
+
+        <a href="assistant.html"class="active">AI Assistant</a>
+
+        <a href="alerts.html">
+            <span class="alert-dot"></span>
+            Alerts
+        </a>
+
+    </nav>
+
+    <!-- Language Selector -->
+    <div class="language-selector">
+        <select id="languageSelect" aria-label="Select language">
+            <option value="en">🇬🇧 English</option>
+            <option value="hi">🇮🇳 हिन्दी</option>
+            <option value="mr">🇮🇳 मराठी</option>
+        </select>
+    </div>
+
+</header>
+
+    <style>
+        .ask-page {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+            color: #f5f2eb;
+        }
+
+        .ask-heading {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .ask-heading h1 {
+            color: #e8c879;
+            font-size: clamp(28px, 5vw, 42px);
+            margin-bottom: 10px;
+        }
+
+        .ask-heading p {
+            color: #c7c9d3;
+            line-height: 1.7;
+        }
+
+        .ask-notice {
+            background: rgba(232, 200, 121, 0.08);
+            border: 1px solid rgba(232, 200, 121, 0.35);
+            border-radius: 12px;
+            padding: 13px 16px;
+            margin-bottom: 18px;
+            color: #e9d9ad;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .ask-chat {
+            border: 1px solid rgba(232, 200, 121, 0.25);
+            background: rgba(8, 14, 32, 0.92);
+            border-radius: 18px;
+            overflow: hidden;
+            min-height: 460px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ask-chat-header {
+            padding: 18px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .ask-avatar {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e8c879, #a77b35);
+            color: #10162a;
+            font-size: 21px;
+            flex-shrink: 0;
+        }
+
+        .ask-chat-header h2 {
+            font-size: 16px;
+            margin: 0 0 5px;
+            color: #fff;
+        }
+
+        .ask-online {
+            color: #b8c5b7;
+            font-size: 12px;
+        }
+
+        .ask-messages {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            flex: 1;
+            min-height: 270px;
+            max-height: 460px;
+            overflow-y: auto;
+        }
+
+        .ask-message {
+            max-width: 85%;
+            padding: 13px 16px;
+            border-radius: 14px;
+            line-height: 1.65;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+        }
+
+        .ask-bot {
+            align-self: flex-start;
+            background: #17223b;
+            border: 1px solid rgba(255,255,255,0.07);
+            color: #f4f2eb;
+            border-bottom-left-radius: 4px;
+        }
+
+        .ask-user {
+            align-self: flex-end;
+            background: #b99450;
+            color: #10162a;
+            border-bottom-right-radius: 4px;
+        }
+
+        .ask-suggestions {
+            padding: 0 20px 18px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .ask-suggestion {
+            background: transparent;
+            border: 1px solid rgba(232, 200, 121, 0.55);
+            color: #e8c879;
+            border-radius: 20px;
+            padding: 9px 13px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .ask-suggestion:hover {
+            background: rgba(232, 200, 121, 0.12);
+        }
+
+        .ask-form {
+            display: flex;
+            gap: 10px;
+            padding: 16px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .ask-input {
+            flex: 1;
+            min-width: 0;
+            background: #101a30;
+            border: 1px solid #39445b;
+            color: white;
+            padding: 14px;
+            border-radius: 10px;
+            font: inherit;
+            outline: none;
+        }
+
+        .ask-input:focus {
+            border-color: #e8c879;
+        }
+
+        .ask-send {
+            border: none;
+            border-radius: 10px;
+            padding: 0 22px;
+            background: #d9b568;
+            color: #11172a;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .ask-send:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .ask-footnote {
+            text-align: center;
+            font-size: 12px;
+            color: #aeb4c4;
+            line-height: 1.6;
+            margin-top: 16px;
+        }
+
+        @media (max-width: 600px) {
+            .ask-page {
+                padding: 12px;
+                margin: 22px auto;
+            }
+
+            .ask-form {
+                padding: 12px;
+            }
+
+            .ask-send {
+                padding: 0 14px;
+            }
+
+            .ask-message {
+                max-width: 94%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="ask-page">
+        <header class="ask-heading">
+            <h1>Ask KumbhConnect</h1>
+            <p>
+                Your companion for Nashik–Trimbakeshwar Kumbh
+
+            </p>
+        </header>
+
+
+
+        <section class="ask-chat" aria-label="Ask KumbhConnect chat">
+            <div class="ask-chat-header">
+                <div class="ask-avatar" aria-hidden="true">✦</div>
+                <div>
+                    <h2>Ask KumbhConnect Assistant</h2>
+                    <div class="ask-online">Pilgrim information assistant</div>
+                </div>
+            </div>
+
+            <div class="ask-messages" id="askMessages"
+                 aria-live="polite" aria-relevant="additions">
+                <div class="ask-message ask-bot">
+    <strong>Namaste! 🙏 I'm Ask KumbhConnect.</strong>
+
+        Ask me anything about Kumbh
+
+</div>
+            </div>
+
+
+<div class="ask-suggestions" id="askSuggestions">
+    <p class="ask-suggestions-title">✨ SUGGESTED QUESTIONS</p>
+
+    <button type="button" class="ask-suggestion"
+        data-question="What is the spiritual significance of Kumbh Mela?">
+        🪷 Significance of Kumbh
+    </button>
+
+    <button type="button" class="ask-suggestion"
+        data-question="What are the four sacred Kumbh Mela pilgrimage sites?">
+        🛕 Four sacred sites
+    </button>
+
+    <button type="button" class="ask-suggestion"
+        data-question="How can pilgrims prepare for a Kumbh visit?">
+        🎒 Visit preparation
+    </button>
+
+    <button type="button" class="ask-suggestion"
+        data-question="Tell me about Kumbh 2025?">
+        🪔 Kumbh 2025
+    </button>
+
+    <button type="button" class="ask-suggestion"
+        data-question="How can pilgrims identify and report rumours during Kumbh?">
+        🛡️ Rumour reporting
+    </button>
+
+    <button type="button" class="ask-suggestion"
+        data-question="What should pilgrims do in an emergency at Kumbh?">
+        🚨 Emergency guidance
+    </button>
+</div>
+
+            <form class="ask-form" id="askForm">
+    <input
+       class="ask-input"
+id="askInput"
+type="text"
+maxlength="1000"
+data-i18n-placeholder="askPlaceholder"
+placeholder="Ask anything about Kumbh..."
+aria-label="Your question"
+autocomplete="off"
+required
+>
+    <button
+        class="ask-send"
+        id="askMic"
+        type="button"
+        title="Ask using your voice"
+        aria-label="Ask using your voice"
+    >🎙️</button>
+
+    <button class="ask-send" id="askSend" type="submit">
+        Send
+    </button>
+</form>
+
+
+        </section>
+
+        <p class="ask-footnote" data-i18n="askFootnote">
+    AI-generated responses may be inaccurate. For emergencies,
+    contact the appropriate official emergency services.
+</p>
+    </main>
+
+    <script>
+        const askForm = document.getElementById("askForm");
+        const askInput = document.getElementById("askInput");
+        const askMessages = document.getElementById("askMessages");
+        const askSend = document.getElementById("askSend");
+        const askSuggestions = document.getElementById("askSuggestions");
+
+
+const askMic = document.getElementById("askMic");
+
+const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+if (!SpeechRecognition) {
+    askMic.disabled = true;
+    askMic.title = "Voice input is not supported in this browser";
+} else {
+    const recognition = new SpeechRecognition();
+
+    recognition.lang = "en-IN";
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    askMic.addEventListener("click", function () {
+        if (askSend.disabled) return;
+
+        askMic.disabled = true;
+        askMic.textContent = "🔴";
+
+        try {
+            recognition.start();
+        } catch (error) {
+            askMic.textContent = "🎙️";
+            askMic.disabled = false;
+        }
+    });
+
+    recognition.onresult = function (event) {
+        const spokenQuestion =
+            event.results[0][0].transcript;
+
+        askInput.value = spokenQuestion;
+        askInput.focus();
+    };
+
+    recognition.onerror = function () {
+        addAskMessage(
+            "I couldn't hear you clearly. Please try again or type your question.",
+            "bot"
+        );
+    };
+
+    recognition.onend = function () {
+        askMic.textContent = "🎙️";
+        askMic.disabled = false;
+    };
+}
+
+let currentMarathiAudio = null;
+    function addAskMessage(text, sender) {
+    const message = document.createElement("div");
+    message.className = "ask-message " +
+        (sender === "user" ? "ask-user" : "ask-bot");
+
+    // Remove visible Markdown bold markers
+    const cleanText = String(text || "")
+
+        .replace(/\*\*/g, "")
+        .replace(/__/g, "");
+
+        const selectedLanguage =
+    document.getElementById("languageSelect")?.value ||
+    localStorage.getItem("kumbhLanguage") ||
+    "en";
+
+const buttonLabels = {
+    en: {
+        listen: "🔊 Listen",
+        stop: "⏹ Stop",
+        generating: "⏳ Generating...",
+        checking: "Checking your question..."
+    },
+    hi: {
+        listen: "🔊 सुनें",
+        stop: "⏹ रोकें",
+        generating: "⏳ तैयार हो रहा है...",
+        checking: "आपके प्रश्न की जाँच की जा रही है..."
+    },
+    mr: {
+        listen: "🔊 ऐका",
+        stop: "⏹ थांबवा",
+        generating: "⏳ तयार होत आहे...",
+        checking: "तुमच्या प्रश्नाची तपासणी सुरू आहे..."
+    }
+};
+
+const currentButtonLabels =
+    buttonLabels[selectedLanguage] || buttonLabels.en;
+
+    const messageText = document.createElement("div");
+    messageText.className = "ask-message-text";
+    messageText.textContent =
+    cleanText === "Checking your question..."
+        ? currentButtonLabels.checking
+        : cleanText;
+    message.appendChild(messageText);
+
+    // Add listening controls only to assistant messages
+    if (sender !== "user" && text !== "Checking your question...") {
+        const controls = document.createElement("div");
+        controls.style.cssText =
+            "display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;";
+
+        const listenButton = document.createElement("button");
+        listenButton.type = "button";
+        listenButton.textContent = currentButtonLabels.listen;
+        listenButton.style.cssText =
+            "background:#d9b568;color:#111827;border:0;" +
+            "border-radius:8px;padding:7px 12px;cursor:pointer;";
+
+
+listenButton.addEventListener("click", async function () {
+    if (!("speechSynthesis" in window)) {
+        alert("Sorry, speech playback is not supported in this browser.");
+        return;
+    }
+
+    // Stop any previously playing speech
+    window.speechSynthesis.cancel();
+
+    if (currentMarathiAudio) {
+        currentMarathiAudio.pause();
+        currentMarathiAudio.currentTime = 0;
+        currentMarathiAudio = null;
+    }
+
+    const selectedLanguage =
+        document.getElementById("languageSelect")?.value ||
+        localStorage.getItem("kumbhLanguage") ||
+        "en";
+
+    // Marathi: use Sarvam AI
+    if (selectedLanguage === "mr") {
+        listenButton.disabled = true;
+        listenButton.textContent = currentButtonLabels.generating;
+
+        try {
+            const response = await fetch("/api/tts", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    text: cleanText
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success || !data.audio) {
+                throw new Error(
+                    data.message || "Marathi speech generation failed."
+                );
+            }
+
+            const audio = new Audio(
+                "data:" + (data.contentType || "audio/mpeg") +
+                ";base64," + data.audio
+            );
+
+            currentMarathiAudio = audio;
+
+            audio.addEventListener("ended", function () {
+                if (currentMarathiAudio === audio) {
+                    currentMarathiAudio = null;
+                }
+            });
+
+            await audio.play();
+
+        } catch (error) {
+            console.error("Marathi speech error:", error);
+            alert("Unable to play Marathi speech. Please try again.");
+            currentMarathiAudio = null;
+
+        } finally {
+            listenButton.disabled = false;
+            listenButton.textContent = currentButtonLabels.listen;
+        }
+
+        return;
+    }
+
+    // English and Hindi: retain browser speech
+    const synth = window.speechSynthesis;
+
+    function speakWithIndianVoice() {
+        const utterance = new SpeechSynthesisUtterance(cleanText);
+
+        const speechLanguage = {
+            en: "en-IN",
+            hi: "hi-IN"
+        }[selectedLanguage] || "en-IN";
+
+        const voices = synth.getVoices();
+
+        const matchingVoices = voices.filter(voice =>
+            voice.lang.toLowerCase() === speechLanguage.toLowerCase()
+        );
+
+        const femaleVoice = matchingVoices.find(voice =>
+            /female|heera|neerja/i.test(voice.name)
+        );
+
+        if (femaleVoice) {
+            utterance.voice = femaleVoice;
+        } else if (matchingVoices.length > 0) {
+            utterance.voice = matchingVoices[0];
+        }
+
+        utterance.lang = speechLanguage;
+        utterance.rate = 0.95;
+        utterance.pitch = 1.15;
+
+        synth.cancel();
+        synth.speak(utterance);
+    }
+
+    if (synth.getVoices().length > 0) {
+        speakWithIndianVoice();
+    } else {
+        synth.onvoiceschanged = function () {
+            speakWithIndianVoice();
+            synth.onvoiceschanged = null;
+        };
+    }
+});
+
+
+        const stopButton = document.createElement("button");
+        stopButton.type = "button";
+        stopButton.textContent = currentButtonLabels.stop;
+        stopButton.style.cssText =
+            "background:transparent;color:#d9b568;" +
+            "border:1px solid #b99550;border-radius:8px;" +
+            "padding:7px 12px;cursor:pointer;";
+
+        stopButton.addEventListener("click", function () {
+    if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+    }
+
+    if (currentMarathiAudio) {
+        currentMarathiAudio.pause();
+        currentMarathiAudio.currentTime = 0;
+        currentMarathiAudio = null;
+    }
+});
+        controls.appendChild(listenButton);
+        controls.appendChild(stopButton);
+        message.appendChild(controls);
+    }
+
+    askMessages.appendChild(message);
+    askMessages.scrollTop = askMessages.scrollHeight;
+
+    return message;
+}
+        async function sendAskQuestion(question) {
+            const cleanQuestion = question.trim();
+
+            if (!cleanQuestion || askSend.disabled) return;
+
+            addAskMessage(cleanQuestion, "user");
+            askInput.value = "";
+            askSend.disabled = true;
+            askSend.textContent = "...";
+
+            const loadingMessage = addAskMessage(
+                "Checking your question...", "bot"
+            );
+
+            try {
+                const response = await fetch("/api/assistant", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                   body: JSON.stringify({
+    question: cleanQuestion,
+    language: document.getElementById("languageSelect").value || "en"
+})
+                });
+
+                const data = await response.json();
+
+                const answer = data.answer ||
+    "Sorry, I couldn't get a response.";
+
+const answerMessage = addAskMessage(answer, "bot");
+loadingMessage.remove();
+
+            } catch (error) {
+                loadingMessage.textContent =
+                    "I couldn't connect to KumbhConnect. Please ensure " +
+                    "the server is running and try again.";
+            } finally {
+                askSend.disabled = false;
+                askSend.textContent = "Send";
+                askInput.focus();
+            }
+        }
+
+        askForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            sendAskQuestion(askInput.value);
+        });
+
+
+askSuggestions.addEventListener("click", function (event) {
+    const button = event.target.closest("[data-question]");
+    if (!button) return;
+
+    const selectedLanguage =
+        document.getElementById("languageSelect")?.value ||
+        localStorage.getItem("kumbhLanguage") ||
+        "en";
+
+    const questions = {
+        "What is the spiritual significance of Kumbh Mela?": {
+            hi: "कुंभ मेले का आध्यात्मिक महत्व क्या है?",
+            mr: "कुंभमेळ्याचे आध्यात्मिक महत्त्व काय आहे?"
+        },
+        "What are the four sacred Kumbh Mela pilgrimage sites?": {
+            hi: "कुंभ मेले के चार पवित्र तीर्थ स्थल कौन से हैं?",
+            mr: "कुंभमेळ्याची चार पवित्र तीर्थस्थळे कोणती आहेत?"
+        },
+        "How can pilgrims prepare for a Kumbh visit?": {
+            hi: "यात्री कुंभ मेले की यात्रा की तैयारी कैसे कर सकते हैं?",
+            mr: "यात्रेकरू कुंभमेळ्याच्या भेटीची तयारी कशी करू शकतात?"
+        },
+        "Tell me about Kumbh 2025?": {
+            hi: "कुंभ 2025 के बारे में बताइए।",
+            mr: "कुंभ २०२५ बद्दल माहिती द्या."
+        },
+        "How can pilgrims identify and report rumours during Kumbh?": {
+            hi: "यात्री कुंभ मेले के दौरान अफवाहों की पहचान और रिपोर्ट कैसे कर सकते हैं?",
+            mr: "यात्रेकरू कुंभमेळ्यादरम्यान अफवा कशा ओळखू शकतात आणि त्यांची तक्रार कशी करू शकतात?"
+        },
+        "What should pilgrims do in an emergency at Kumbh?": {
+            hi: "कुंभ मेले में आपातकालीन स्थिति में यात्रियों को क्या करना चाहिए?",
+            mr: "कुंभमेळ्यात आपत्कालीन परिस्थितीत यात्रेकरूंनी काय करावे?"
+        }
+    };
+
+    const englishQuestion = button.dataset.question;
+    const translatedQuestion =
+        questions[englishQuestion]?.[selectedLanguage];
+
+    sendAskQuestion(translatedQuestion || englishQuestion);
+});
+
+
+function showAvailableVoices() {
+    const voices = window.speechSynthesis.getVoices();
+
+    console.table(voices.map(voice => ({
+        name: voice.name,
+        language: voice.lang,
+        default: voice.default
+    })));
+}
+
+window.speechSynthesis.onvoiceschanged = showAvailableVoices;
+showAvailableVoices();
+
+    </script>
+    <script src="translations.js"></script>
+</body>
+</html>

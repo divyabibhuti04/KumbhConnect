@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Crowd & Routes | KumbhConnect</title>
+
+    <!-- Your existing stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Leaflet map stylesheet -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+</head>
+
+<body class="crowd-page">
+
+    <!-- NAVIGATION -->
+    <header class="site-header">
+
+    <!-- Brand -->
+    <a href="index.html" class="brand">
+        <div class="brand-logo">ॐ</div>
+
+        <div class="brand-text">
+            <span class="brand-name">KumbhConnect</span>
+            <span class="brand-tagline">TRUSTED PILGRIM ASSISTANCE</span>
+        </div>
+    </a>
+
+    <!-- Navigation Links -->
+    <nav class="nav-links" aria-label="Main navigation">
+
+        <a href="index.html">Home</a>
+
+        <a href="crowd.html" class="active">Crowd &amp; Route</a>
+
+        <a href="rumours.html">Verify</a>
+
+        <a href="assistant.html">AI Assistant</a>
+
+        <a href="alerts.html">
+            <span class="alert-dot"></span>
+            Alerts
+        </a>
+
+    </nav>
+
+    <!-- Language Selector -->
+    <div class="language-selector">
+        <select id="languageSelect" aria-label="Select language">
+            <option value="en">🇬🇧 English</option>
+            <option value="hi">🇮🇳 हिन्दी</option>
+            <option value="mr">🇮🇳 मराठी</option>
+        </select>
+    </div>
+
+</header>
+    <!-- PAGE INTRODUCTION -->
+    <main class="cr-main">
+
+        <section class="cr-heading">
+            <span class="cr-eyebrow">PILGRIM NAVIGATION</span>
+
+            <h1>Crowd <span>&</span> Routes</h1>
+
+            <p>
+                Explore Nashik, locate important pilgrimage areas,
+                and plan your journey with map-based guidance
+            </p>
+
+            <div class="cr-map-note">
+                <span class="cr-note-dot"></span>
+                Geographic map · Nashik, Maharashtra
+            </div>
+        </section>
+
+
+        <!-- MAP AND SIDEBAR -->
+        <section class="cr-workspace" id="map-section">
+
+
+
+<!-- LEFT PANEL -->
+<aside class="cr-sidebar">
+
+    <div class="cr-panel-heading">
+        <div>
+            <span class="cr-small-label">PLAN YOUR VISIT</span>
+            <h2>Find a destination</h2>
+        </div>
+
+        <span class="cr-panel-icon">⌖</span>
+    </div>
+
+    <!-- HIDDEN SEARCH AND FILTER CONTROLS -->
+    <div style="display: none;">
+        <label class="cr-search-label" for="placeSearch">
+            Search places
+        </label>
+
+        <input
+            type="search"
+            id="placeSearch"
+            class="cr-search"
+            placeholder="Try Ram Kund or Panchavati..."
+            data-translate-placeholder="Try Ram Kund or Panchavati..."
+            autocomplete="off"
+        >
+
+        <p class="cr-search-hint"
+           data-translate="Select a place to locate it on the map.">
+            Select a place to locate it on the map
+        </p>
+
+        <label class="cr-search-label" for="placeCategory">
+            Filter by category
+        </label>
+
+        <select id="placeCategory" class="cr-search">
+            <option value="all">All places</option>
+            <option value="Ghat">Ghats & Riverfront</option>
+            <option value="Temple">Temples & Pilgrimage</option>
+            <option value="Transport">Transport</option>
+            <option value="Landmark">Other Landmarks</option>
+        </select>
+    </div>
+
+    <!-- DESTINATION LIST -->
+    <div class="cr-place-list" id="placeList"></div>
+
+    <!-- SELECTED PLACE -->
+<div class="cr-selected-place" id="selectedPlace">
+
+    <span class="cr-small-label">SELECTED DESTINATION</span>
+
+    <h3 id="selectedName">Ram Kund</h3>
+
+    <p id="selectedDescription">
+        Explore the Ram Kund area along the Godavari.
+    </p>
+
+    <a
+        id="directionsButton"
+        class="cr-directions"
+        href="https://www.google.com/maps/dir/?api=1&destination=20.0059%2C73.7905"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        Get Directions <span>↗</span>
+    </a>
+
+</div>
+
+
+
+                <button class="cr-locate-button" id="locateButton" type="button">
+                    <span>◎</span> Find my location
+                </button>
+
+                <p class="cr-location-message" id="locationMessage" aria-live="polite">
+                    Location access is optional.
+                </p>
+
+            </aside>
+
+
+            <!-- RIGHT PANEL: REAL MAP -->
+            <div class="cr-map-panel">
+
+                <div class="cr-map-topbar">
+                    <div>
+                        <span class="cr-small-label">INTERACTIVE MAP</span>
+                        <h2>Nashik Pilgrim Area</h2>
+                    </div>
+
+                    <span class="cr-map-badge">
+                        <span class="cr-note-dot"></span>
+                        OpenStreetMap
+                    </span>
+                </div>
+
+                <div id="kumbhMap" aria-label="Interactive map of Nashik"></div>
+
+                <div class="cr-map-legend">
+                    <span>
+                        <i class="cr-legend-dot cr-legend-gold"></i>
+                        Selected place
+                    </span>
+
+                    <span>
+                        <i class="cr-legend-dot cr-legend-blue"></i>
+                        Other destinations
+                    </span>
+                </div>
+
+            </div>
+         <!-- CROWD ANALYSIS SECTION -->
+<section class="crowd-analysis" id="crowdAnalysis">
+
+    <div class="analysis-heading">
+        <div>
+            <p class="analysis-label">KUMBHCONNECT INTELLIGENCE</p>
+            <h2>Crowd Analysis</h2>
+            <p>Location-wise crowd conditions and occupancy</p>
+        </div>
+
+        <span class="demo-badge">DEMO DATA</span>
+    </div>
+
+    <p id="analysisStatus" class="analysis-status">
+        Loading simulated crowd records...
+    </p>
+
+    <div class="analysis-summary">
+
+        <div class="analysis-card">
+            <p>Locations Monitored</p>
+            <h3 id="totalLocations">--</h3>
+        </div>
+
+        <div class="analysis-card">
+    <p data-translate="Total Sample People">Total Sample People</p>
+    <h3 id="totalPeople">--</h3>
+</div>
+
+        <div class="analysis-card">
+            <p>High-Crowd Locations</p>
+            <h3 id="highCrowdLocations">--</h3>
+        </div>
+
+    </div>
+
+    <h3 class="location-analysis-title">Location-wise Analysis</h3>
+
+    <div id="crowdAnalysisList" class="crowd-analysis-list">
+        <p>Loading location analysis...</p>
+    </div>
+
+
+        </section>
+
+
+        <!-- CROWD INFORMATION -->
+        <section class="cr-crowd-section">
+
+            <div class="cr-section-heading">
+                <div>
+                    <span class="cr-eyebrow">SITUATIONAL AWARENESS</span>
+                    <h2>Crowd & Safety Updates</h2>
+                    <p>
+                        Check the status of information before making travel decisions.
+                    </p>
+                </div>
+
+                <span class="cr-data-badge">
+                    DATA STATUS: NOT CONNECTED
+                </span>
+            </div>
+
+
+            <div class="cr-status-grid">
+
+                <article class="cr-status-card">
+                    <span class="cr-status-icon">⌖</span>
+                    <span class="cr-small-label">CROWD DENSITY</span>
+
+                    <h3>Unavailable</h3>
+
+                    <p>
+                        No verified live crowd feed is connected yet.
+                    </p>
+
+                    <span class="cr-status-tag">Awaiting data source</span>
+                </article>
+
+
+                <article class="cr-status-card">
+                    <span class="cr-status-icon">↗</span>
+                    <span class="cr-small-label">ROUTE CONDITIONS</span>
+
+                    <h3>Not verified</h3>
+
+                    <p>
+                        Check current road restrictions with official authorities.
+                    </p>
+
+                    <a
+                        href="https://www.google.com/maps"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="cr-text-link"
+                    >
+                        Open Maps ↗
+                    </a>
+                </article>
+
+
+                <article class="cr-status-card">
+                    <span class="cr-status-icon">⚑</span>
+                    <span class="cr-small-label">SAFETY ADVISORIES</span>
+
+                    <h3>Source required</h3>
+
+                    <p>
+                        Official alerts will appear here once a verified feed is connected.
+                    </p>
+
+                    <a href="alerts.html" class="cr-text-link">
+                        View Alerts →
+                    </a>
+                </article>
+
+            </div>
+
+            <p class="cr-data-disclaimer">
+                <strong>Prototype notice:</strong>
+                The map shows geographic information, not live crowd levels.
+                Crowd status, route closures and safety alerts are not connected
+                to official live feeds in this version. Confirm conditions with
+                the relevant authorities before travelling.
+            </p>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="cr-footer">
+            <a href="index.html" class="cr-footer-brand">KumbhConnect</a>
+
+            <p>
+                A pilgrim-facing digital assistance prototype for
+                Nashik–Trimbakeshwar Simhastha Kumbh 2027.
+            </p>
+
+            <p>
+                Map data ©
+                <a
+                    href="https://www.openstreetmap.org/copyright"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >OpenStreetMap contributors</a>
+            </p>
+        </footer>
+
+    </main>
+
+
+    <!-- Leaflet map library -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+     <script src="translations.js"></script>
+    <script>
+
+    // ==========================================
+    // 1. DESTINATION DIRECTORY
+    // Coordinates are approximate map pins.
+    // Verify them before using for official navigation.
+    // ==========================================
+
+    const places = {
+        ramkund: {
+            name: "Ram Kund",
+            category: "Ghat",
+            description: "Sacred bathing kund on the Godavari riverfront.",
+            lat: 20.0058,
+            lng: 73.7898
+        },
+
+        godavari: {
+            name: "Godavari Ghat",
+            category: "Ghat",
+            description: "Godavari riverfront near central Nashik.",
+            lat: 20.0050,
+            lng: 73.7895
+        },
+
+        panchavati: {
+            name: "Panchavati",
+            category: "Temple",
+            description: "Important pilgrimage neighbourhood in Nashik.",
+            lat: 20.0067,
+            lng: 73.7918
+        },
+
+        kalaram: {
+            name: "Kalaram Temple",
+            category: "Temple",
+            description: "Historic Shri Kalaram Temple in Panchavati.",
+            lat: 20.0061,
+            lng: 73.7892
+        },
+
+        sita_gufa: {
+            name: "Sita Gufa",
+            category: "Temple",
+            description: "A well-known religious site in Panchavati.",
+            lat: 20.0069,
+            lng: 73.7917
+        },
+
+        kapaleshwar: {
+            name: "Kapaleshwar Mahadev Temple",
+            category: "Temple",
+            description: "Shiva temple near the Ram Kund area.",
+            lat: 20.0054,
+            lng: 73.7890
+        },
+
+        sundarnarayan: {
+            name: "Sundarnarayan Temple",
+            category: "Temple",
+            description: "Historic temple in the old city area.",
+            lat: 20.0028,
+            lng: 73.7903
+        },
+
+        naroshankar: {
+            name: "Naroshankar Temple",
+            category: "Temple",
+            description: "Historic temple close to the Godavari.",
+            lat: 20.0039,
+            lng: 73.7903
+        },
+
+        tapovan: {
+            name: "Tapovan",
+            category: "Landmark",
+            description: "Important religious and pilgrimage area.",
+            lat: 20.0156,
+            lng: 73.8057
+        },
+
+        someshwar: {
+            name: "Someshwar Temple",
+            category: "Temple",
+            description: "Temple area on the outskirts of central Nashik.",
+            lat: 20.0068,
+            lng: 73.7414
+        },
+
+        trimbakeshwar: {
+            name: "Trimbakeshwar Temple",
+            category: "Temple",
+            description: "Major Jyotirlinga pilgrimage destination near Trimbak.",
+            lat: 19.9322,
+            lng: 73.5306
+        },
+
+        kushavarta: {
+            name: "Kushavarta Kund",
+            category: "Ghat",
+            description: "Sacred kund in Trimbakeshwar.",
+            lat: 19.9321,
+            lng: 73.5302
+        },
+
+        nashik_station: {
+            name: "Nashik Road Railway Station",
+            category: "Transport",
+            description: "Major railway station serving Nashik.",
+            lat: 19.9475,
+            lng: 73.8420
+        },
+
+        central_bus: {
+            name: "Nashik Central Bus Stand",
+            category: "Transport",
+            description: "Bus transport point in Nashik city.",
+            lat: 20.0000,
+            lng: 73.7890
+        },
+
+        muktidham: {
+            name: "Muktidham Temple",
+            category: "Temple",
+            description: "Temple complex near Nashik Road.",
+            lat: 19.9630,
+            lng: 73.8340
+        },
+
+        pandavleni: {
+            name: "Pandavleni Caves",
+            category: "Landmark",
+            description: "Ancient rock-cut caves on Trirashmi Hill.",
+            lat: 19.9624,
+            lng: 73.7598
+        },
+
+        anjaneri: {
+            name: "Anjaneri",
+            category: "Landmark",
+            description: "Hill and pilgrimage destination near Trimbakeshwar.",
+            lat: 19.8739,
+            lng: 73.5582
+        },
+
+        saptashrungi: {
+            name: "Saptashrungi Gad",
+            category: "Temple",
+            description: "Hilltop pilgrimage destination in the Nashik district.",
+            lat: 20.3931,
+            lng: 73.9084
+        }
+    };
+
+
+    // ==========================================
+    // 2. CREATE THE MAP
+    // ==========================================
+
+    const map = L.map("kumbhMap").setView(
+        [20.0058, 73.7898],
+        14
+    );
+
+    L.tileLayer(
+        "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            maxZoom: 19,
+            attribution:
+                '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
+        }
+    ).addTo(map);
+
+
+    // ==========================================
+    // 3. CREATE MARKERS
+    // ==========================================
+
+    const markers = {};
+
+    Object.keys(places).forEach(function(key) {
+        const place = places[key];
+
+        const marker = L.marker([
+            place.lat,
+            place.lng
+        ]).addTo(map);
+
+        marker.bindPopup(
+    "<strong>" + translateCrowdText(place.name) + "</strong>" +
+    "<br>" + translateCrowdText(place.category)
+);
+
+        marker.on("click", function() {
+
+    // Refresh this marker's popup in the currently selected language
+    marker.setPopupContent(
+        "<strong>" + translateCrowdText(place.name) + "</strong>" +
+        "<br>" + translateCrowdText(place.category)
+    );
+
+    selectPlace(key, false);
+});
+
+        markers[key] = marker;
+    });
+
+
+    // ==========================================
+    // 4. GENERATE SEARCHABLE DESTINATION LIST
+    // ==========================================
+
+    const placeList = document.getElementById("placeList");
+    const placeSearch = document.getElementById("placeSearch");
+    const placeCategory = document.getElementById("placeCategory");
+
+    function renderPlaces() {
+        const searchText = placeSearch.value
+            .trim()
+            .toLowerCase();
+
+        const selectedCategory = placeCategory.value;
+
+        placeList.innerHTML = "";
+
+        let resultCount = 0;
+
+        Object.keys(places).forEach(function(key) {
+            const place = places[key];
+
+            const matchesSearch =
+                place.name.toLowerCase().includes(searchText) ||
+                place.category.toLowerCase().includes(searchText) ||
+                place.description.toLowerCase().includes(searchText);
+
+            const matchesCategory =
+                selectedCategory === "all" ||
+                place.category === selectedCategory;
+
+            if (!matchesSearch || !matchesCategory) {
+                return;
+            }
+
+            resultCount++;
+
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "cr-place";
+            button.dataset.place = key;
+
+            if (key === selectedPlaceKey) {
+                button.classList.add("active");
+            }
+
+            const icon = document.createElement("span");
+            icon.className = "cr-place-icon";
+            icon.textContent =
+                place.category === "Ghat" ? "≈" :
+                place.category === "Temple" ? "ॐ" :
+                place.category === "Transport" ? "▤" : "⌖";
+
+            const text = document.createElement("span");
+            text.className = "cr-place-text";
+
+            const name = document.createElement("strong");
+            name.textContent = translateCrowdText(place.name);
+
+            const description = document.createElement("small");
+            description.textContent = translateCrowdText(place.category);
+
+            text.appendChild(name);
+            text.appendChild(description);
+
+            const arrow = document.createElement("span");
+            arrow.className = "cr-place-arrow";
+            arrow.textContent = "↗";
+
+            button.appendChild(icon);
+            button.appendChild(text);
+            button.appendChild(arrow);
+
+            button.addEventListener("click", function() {
+                selectPlace(key, true);
+            });
+
+            placeList.appendChild(button);
+        });
+
+        if (resultCount === 0) {
+            const message = document.createElement("p");
+            message.className = "cr-search-hint";
+            message.textContent =
+                "No matching places. Try another name or category.";
+            placeList.appendChild(message);
+        }
+    }
+
+
+    // ==========================================
+    // 5. SELECT A DESTINATION
+    // ==========================================
+
+    let selectedPlaceKey = null;
+
+    function selectPlace(key, moveMap = true) {
+        const place = places[key];
+
+        if (!place) return;
+
+        selectedPlaceKey = key;
+
+        document.getElementById("selectedName").textContent =
+    translateCrowdText(place.name);
+
+
+        document.getElementById("selectedDescription").textContent =
+    translateCrowdText(place.description);
+
+        document.getElementById("directionsButton").href =
+            "https://www.google.com/maps/dir/?api=1&destination=" +
+            place.lat + "%2C" + place.lng;
+
+        renderPlaces();
+
+        if (moveMap) {
+            const zoomLevel =
+                key === "trimbakeshwar" ||
+                key === "kushavarta" ||
+                key === "anjaneri" ||
+                key === "saptashrungi"
+                    ? 15
+                    : 16;
+
+            map.flyTo(
+                [place.lat, place.lng],
+                zoomLevel,
+                { duration: 0.8 }
+            );
+
+            markers[key].openPopup();
+        }
+    }
+// Refresh destination content whenever the language changes
+window.refreshCrowdTranslations = function () {
+
+    if (selectedPlaceKey) {
+        selectPlace(selectedPlaceKey, false);
+    } else {
+        renderPlaces();
+    }
+
+    // Refresh all destination marker popups
+    Object.keys(markers).forEach(function(key) {
+        const place = places[key];
+
+        markers[key].setPopupContent(
+            "<strong>" + translateCrowdText(place.name) + "</strong>" +
+            "<br>" + translateCrowdText(place.category)
+        );
+    });
+
+// Refresh dynamically generated crowd analysis
+if (typeof loadCrowdAnalysis === "function") {
+    loadCrowdAnalysis();
+}
+
+};
+
+    // ==========================================
+    // 6. SEARCH AND CATEGORY FILTER
+    // ==========================================
+
+    placeSearch.addEventListener("input", renderPlaces);
+    placeCategory.addEventListener("change", renderPlaces);
+
+
+    // ==========================================
+    // 7. FIND THE USER'S LOCATION
+    // ==========================================
+
+    let userMarker = null;
+
+    document.getElementById("locateButton").addEventListener(
+        "click",
+        function() {
+            const message =
+                document.getElementById("locationMessage");
+
+            if (!navigator.geolocation) {
+                message.textContent =
+                    "Location is not supported by this browser.";
+                return;
+            }
+
+            message.textContent =
+                "Requesting location permission...";
+
+            navigator.geolocation.getCurrentPosition(
+                function(position) {
+                    const userLat = position.coords.latitude;
+                    const userLng = position.coords.longitude;
+
+                    if (userMarker) {
+                        map.removeLayer(userMarker);
+                    }
+
+                    userMarker = L.circleMarker(
+                        [userLat, userLng],
+                        {
+                            radius: 8,
+                            color: "#ffffff",
+                            weight: 3,
+                            fillColor: "#43b5ff",
+                            fillOpacity: 1
+                        }
+                    ).addTo(map);
+
+                    userMarker.bindPopup("Your current location").openPopup();
+
+                    map.flyTo([userLat, userLng], 16);
+
+                    message.textContent =
+                        "Your location is shown on the map.";
+                },
+
+                function(error) {
+                    if (error.code === 1) {
+                        message.textContent =
+                            "Location permission denied. You can still browse the map.";
+                    } else {
+                        message.textContent =
+                            "Location unavailable. Try again or browse the map manually.";
+                    }
+                },
+
+                {
+                    enableHighAccuracy: true,
+                    timeout: 10000,
+                    maximumAge: 60000
+                }
+            );
+        }
+    );
+
+
+    // ==========================================
+    // 8. INITIAL PAGE STATE
+    // ==========================================
+
+    renderPlaces();
+    selectPlace("ramkund", false);
+
+    setTimeout(function() {
+        map.invalidateSize();
+    }, 300);
+
+// CROWD ANALYSIS: Load records from the backend API
+
+async function loadCrowdAnalysis() {
+    const status = document.getElementById("analysisStatus");
+    const list = document.getElementById("crowdAnalysisList");
+
+    try {
+        const response = await fetch("/api/crowd");
+
+        if (!response.ok) {
+            throw new Error("Could not load crowd records.");
+        }
+
+        const data = await response.json();
+
+        // Support the API response format shown in your project.
+        const records = Array.isArray(data)
+            ? data
+            : data.locations || data.records || data.results || [];
+
+        if (records.length === 0) {
+            status.textContent =
+                "No sample crowd records were returned by the API.";
+
+            list.innerHTML = "";
+            return;
+        }
+
+        const totalPeople = records.reduce(
+            (sum, item) => sum + Number(item.people_count || 0),
+            0
+        );
+
+        const highCrowdCount = records.filter(item => {
+            const level = String(
+                item.crowdLevel || item.crowd_level || ""
+            ).toLowerCase();
+
+            return level === "high" || level === "very high";
+        }).length;
+
+        document.getElementById("totalLocations").textContent =
+    translateCrowdText(String(records.length));
+
+document.getElementById("totalPeople").textContent =
+    translateCrowdText(totalPeople.toLocaleString("en-IN"));
+
+document.getElementById("highCrowdLocations").textContent =
+    translateCrowdText(String(highCrowdCount));
+
+        status.textContent = translateCrowdText(
+    "DEMO MODE: These are simulated records, not live crowd measurements."
+);
+        list.innerHTML = records.map(item => {
+            const occupancy = Number(item.occupancy || 0);
+
+            const level = String(
+                item.crowdLevel || item.crowd_level || "Unknown"
+            );
+
+            let levelClass = "level-low";
+
+            if (level.toLowerCase() === "moderate") {
+                levelClass = "level-moderate";
+            } else if (
+                level.toLowerCase() === "high" ||
+                level.toLowerCase() === "very high"
+            ) {
+                levelClass = "level-high";
+            }
+
+            const name = translateCrowdText(String(
+    item.place_name || item.placeId || "Unknown location"
+));
+
+            const safeName = name.replace(/[&<>"']/g, char => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[char]);
+
+           const translatedLevel = translateCrowdText(level);
+
+const safeLevel = translatedLevel.replace(/[&<>"']/g, "");
+
+            return `
+                <article class="crowd-location-card">
+                    <div class="location-card-top">
+                        <h4>${safeName}</h4>
+                        <span class="crowd-level ${levelClass}">
+                            ${safeLevel}
+                        </span>
+                    </div>
+
+                    <div class="occupancy-info">
+                        <span>
+    ${translateCrowdText("Sample")}<br>
+    ${translateCrowdText("occupied")}
+</span>
+                        <strong>${translateCrowdText(String(occupancy))}%</strong>
+                    </div>
+
+                    <div class="occupancy-track">
+                        <div
+                            class="occupancy-fill ${levelClass}"
+                            style="width: ${Math.max(0, Math.min(100, occupancy))}%"
+                        ></div>
+                    </div>
+
+                  <p class="sample-count">
+    ${translateCrowdText(Number(item.people_count || 0).toLocaleString("en-IN"))}
+    ${translateCrowdText("sample people")} /
+    ${translateCrowdText(Number(item.capacity || 0).toLocaleString("en-IN"))}
+    ${translateCrowdText("assumed capacity")}
+</p>
+                </article>
+            `;
+        }).join("");
+
+    } catch (error) {
+        status.textContent =
+            "Unable to load crowd analysis. Check whether the backend server is running.";
+
+        list.innerHTML = "";
+        console.error("Crowd analysis error:", error);
+    }
+}
+
+loadCrowdAnalysis();
+</script>
+
+
+<script>
+    // Your existing Crowd JavaScript remains here.
+</script>
+
+
+</body>
+</html>

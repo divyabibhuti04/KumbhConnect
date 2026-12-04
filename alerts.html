@@ -1,0 +1,863 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alerts | KumbhConnect</title>
+    <link rel="stylesheet" href="style.css">
+
+     <!-- NAVIGATION -->
+    <header class="site-header">
+
+    <!-- Brand -->
+    <a href="index.html" class="brand">
+        <div class="brand-logo">ॐ</div>
+
+        <div class="brand-text">
+            <span class="brand-name">KumbhConnect</span>
+            <span class="brand-tagline">TRUSTED PILGRIM ASSISTANCE</span>
+        </div>
+    </a>
+
+    <!-- Navigation Links -->
+    <nav class="nav-links" aria-label="Main navigation">
+
+        <a href="index.html">Home</a>
+
+        <a href="crowd.html">Crowd &amp; Route</a>
+
+        <a href="rumours.html">Verify</a>
+
+        <a href="assistant.html">AI Assistant</a>
+
+        <a href="alerts.html"class="active">
+            <span class="alert-dot"></span>
+            Alerts
+        </a>
+
+    </nav>
+
+    <!-- Language Selector -->
+    <div class="language-selector">
+        <select id="languageSelect" aria-label="Select language">
+            <option value="en">🇬🇧 English</option>
+            <option value="hi">🇮🇳 हिन्दी</option>
+            <option value="mr">🇮🇳 मराठी</option>
+        </select>
+    </div>
+
+</header>
+
+    <style>
+        .alerts-page {
+            width: min(1100px, 94%);
+            margin: 32px auto 60px;
+            color: #f1f4fb;
+        }
+
+        .alerts-heading {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .alerts-heading h1 {
+            color: #f4c34f;
+            font-size: clamp(30px, 5vw, 44px);
+            margin-bottom: 10px;
+        }
+
+        .alerts-heading p {
+            color: #aebbd2;
+            line-height: 1.7;
+        }
+
+        .alerts-demo-notice {
+            padding: 13px 17px;
+            margin-bottom: 22px;
+            border: 1px solid #73551e;
+            border-radius: 12px;
+            background: #171729;
+            color: #f4d58b;
+            line-height: 1.6;
+        }
+
+        .alerts-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .alerts-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .alert-filter,
+        .alerts-refresh {
+            border: 1px solid #5e491f;
+            border-radius: 22px;
+            padding: 9px 15px;
+            background: #0d1528;
+            color: #e9edf7;
+            cursor: pointer;
+            font: inherit;
+            transition: 0.2s ease;
+        }
+
+        .alert-filter:hover,
+        .alerts-refresh:hover {
+            border-color: #f4c34f;
+            background: #18233a;
+        }
+
+        .alert-filter.active {
+            background: #f4c34f;
+            color: #101526;
+            border-color: #f4c34f;
+            font-weight: 700;
+        }
+
+        .alerts-refresh:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .alerts-status {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+            color: #9eacc5;
+            font-size: 13px;
+        }
+
+        .alerts-status strong {
+            color: #f4c34f;
+        }
+
+        .alerts-list {
+            display: grid;
+            gap: 20px;
+        }
+
+        .alert-card {
+            padding: 24px 25px;
+            border: 1px solid #5c451c;
+            border-radius: 20px;
+            background:
+                radial-gradient(
+                    circle at top left,
+                    rgba(99, 52, 45, 0.20),
+                    transparent 48%
+                ),
+                linear-gradient(135deg, #10172b, #050a19);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .alert-card[data-severity="emergency"] {
+            border-color: #a72c4c;
+            background:
+                linear-gradient(
+                    120deg,
+                    rgba(110, 23, 43, 0.25),
+                    transparent 65%
+                ),
+                #080d1d;
+        }
+
+        .alert-card[data-severity="warning"] {
+            border-color: #94631b;
+        }
+
+        .alert-card[data-severity="advisory"] {
+            border-color: #226b8d;
+        }
+
+        .alert-topline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .alert-meta {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 11px;
+            color: #a9b8d2;
+            font-size: 13px;
+        }
+
+        .alert-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            color: #101526;
+            background: #f4c34f;
+        }
+
+        .alert-badge.emergency {
+            background: #f04467;
+            color: white;
+        }
+
+        .alert-badge.warning {
+            background: #f5a623;
+        }
+
+        .alert-badge.advisory {
+            background: #159bd1;
+            color: white;
+        }
+
+        .alert-badge.info {
+            background: #f4c34f;
+        }
+
+        .alert-location {
+            color: #ffd35e;
+            border: 1px solid #513d1c;
+            border-radius: 9px;
+            padding: 7px 11px;
+            font-size: 13px;
+        }
+
+        .alert-card h2 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-variant: small-caps;
+            font-size: clamp(21px, 3vw, 27px);
+            line-height: 1.35;
+            margin: 0 0 13px;
+            color: #fff8e8;
+        }
+
+        .alert-description {
+            line-height: 1.75;
+            color: #e0e6f2;
+            margin: 0 0 19px;
+        }
+
+        .alert-action {
+            padding: 15px 17px;
+            border: 1px solid #513d1c;
+            border-radius: 13px;
+            background: rgba(3, 8, 24, 0.72);
+            line-height: 1.7;
+        }
+
+        .alert-action strong {
+            display: block;
+            color: #ffd04d;
+            margin-bottom: 4px;
+        }
+
+        .alert-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-top: 1px solid #253048;
+            margin-top: 16px;
+            padding-top: 14px;
+            color: #a8b6ce;
+            font-size: 12px;
+        }
+
+        .alert-footer strong {
+            color: #ffd04d;
+        }
+
+        .alert-source-status {
+            color: #ffcc70;
+        }
+
+        .alerts-empty {
+            padding: 35px 20px;
+            text-align: center;
+            border: 1px dashed #39445d;
+            border-radius: 14px;
+            color: #aebbd2;
+        }
+
+        @media (max-width: 600px) {
+            .alerts-page {
+                margin-top: 22px;
+            }
+
+            .alert-card {
+                padding: 18px 16px;
+            }
+
+            .alert-topline {
+                align-items: flex-start;
+            }
+
+            .alerts-refresh {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PASTE YOUR EXISTING NAVBAR HERE -->
+
+    <main class="alerts-page">
+
+        <section class="alerts-heading">
+            <h1> KumbhConnect Alerts</h1>
+            <p>
+                Important bulletins, safety advisories,
+                transport updates & pilgrim guidance
+            </p>
+        </section>
+
+        <div class="alerts-demo-notice">
+            <strong>DEMO MODE:</strong>
+            These alerts are simulated examples for the KumbhConnect
+            prototype & not live reports or official announcements
+        </div>
+
+        <section class="alerts-toolbar">
+            <div class="alerts-filters" id="alertFilters">
+                <button class="alert-filter active"
+                    type="button" data-filter="all">All</button>
+
+                <button class="alert-filter"
+                    type="button" data-filter="emergency">Emergency</button>
+
+                <button class="alert-filter"
+                    type="button" data-filter="warning">Warning</button>
+
+                <button class="alert-filter"
+                    type="button" data-filter="advisory">Advisory</button>
+
+                <button class="alert-filter"
+                    type="button" data-filter="info">Information</button>
+            </div>
+
+            <button class="alerts-refresh" id="refreshAlerts"
+                type="button">
+                ↻ Refresh alerts
+            </button>
+        </section>
+
+        <div class="alerts-status">
+            <span id="alertsCount">Loading alerts...</span>
+            <span id="lastUpdated">Last updated: Not yet</span>
+        </div>
+
+        <section class="alerts-list" id="alertsList"
+            aria-live="polite"></section>
+
+    </main>
+
+    <script>
+        /*
+         * SIMULATED DATA FOR THE PROTOTYPE.
+         * Replace the data source with the backend API when ready.
+         * Do not present these examples as live official incidents.
+         */
+
+        const simulatedAlerts = [
+            {
+                id: "demo-001",
+                severity: "warning",
+                title: "Crowd movement advisory near Ramkund",
+                location: "Ramkund Ghat Sector",
+                action:
+                    "In a live deployment, follow the specific " +
+                    "alternative entrance and diversion published " +
+                    "by the authorised crowd-management team.",
+                issuer: "Simulated Crowd Management Bulletin",
+                age: "Demo",
+                category: "warning"
+            },
+            {
+                id: "demo-002",
+                severity: "advisory",
+                title: "Transport diversion notice",
+                location: "Nashik–Trimbakeshwar Road",
+                action:
+                    "In a live deployment, use only the alternative " +
+                    "route confirmed by the relevant traffic authority.",
+                issuer: "Simulated Traffic Advisory",
+                age: "Demo",
+                category: "advisory"
+            },
+            {
+                id: "demo-003",
+                severity: "emergency",
+                title: "Fraudulent VIP darshan links warning",
+                location: "Online portals and messaging groups",
+               action:
+                    "Do not pay through unverified links or share OTPs. " +
+                    "Report suspected fraud through an appropriate " +
+                    "official channel.",
+                issuer: "Simulated Cyber Safety Bulletin",
+                age: "Demo",
+                category: "emergency"
+            },
+            {
+                id: "demo-004",
+                severity: "info",
+                title: "Pilgrim shuttle service update",
+                location: "Designated parking and shuttle area",
+                action:
+                    "In a live deployment, use the boarding point and " +
+                    "operating times confirmed by the transport operator.",
+                issuer: "Simulated Transport Information",
+                age: "Demo",
+                category: "info"
+            }
+        ];
+
+        const alertsList = document.getElementById("alertsList");
+        const alertsCount = document.getElementById("alertsCount");
+        const lastUpdated = document.getElementById("lastUpdated");
+        const refreshButton = document.getElementById("refreshAlerts");
+
+        const refreshLabels = {
+    en: {
+        button: "↻ Refresh alerts",
+        loading: "↻ Refreshing...",
+        last: "Last refreshed: ",
+        error: "Refresh failed. Previous alerts are retained."
+    },
+    hi: {
+        button: "↻ अलर्ट रीफ़्रेश करें",
+        loading: "↻ रीफ़्रेश हो रहा है...",
+        last: "अंतिम रीफ़्रेश: ",
+        error: "रीफ़्रेश विफल हुआ। पिछले अलर्ट सुरक्षित हैं।"
+    },
+    mr: {
+        button: "↻ सूचना रिफ्रेश करा",
+        loading: "↻ रिफ्रेश होत आहे...",
+        last: "शेवटचे रिफ्रेश: ",
+        error: "रिफ्रेश अयशस्वी झाले. मागील सूचना कायम आहेत."
+    }
+};
+
+
+
+const initialAlertLanguage =
+    localStorage.getItem("kumbhLanguage") || "en";
+
+refreshButton.textContent =
+    (refreshLabels[initialAlertLanguage] || refreshLabels.en).button;
+
+        const filterButtons =
+            document.querySelectorAll(".alert-filter");
+
+        let currentFilter = "all";
+        let isRefreshing = false;
+        let lastSuccessfulUpdate = null;
+
+        function escapeHTML(value) {
+            return String(value).replace(/[&<>"']/g, character => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[character]);
+        }
+
+
+const alertTranslations = {
+    hi: {
+        warning: "चेतावनी",
+        advisory: "सुझाव",
+        emergency: "आपातकाल",
+        info: "जानकारी",
+        bulletin: "नमूना सूचना",
+        recommendedAction: "सुझाई गई कार्रवाई",
+        source: "स्रोत:",
+        simulated: "● नमूना — लाइव नहीं",
+        empty: "इस श्रेणी में कोई अलर्ट नहीं है।",
+        alerts: {
+            "demo-001": {
+                title: "रामकुंड के पास भीड़ की आवाजाही संबंधी सलाह",
+                location: "रामकुंड घाट क्षेत्र",
+
+                action: "वास्तविक उपयोग के दौरान, अधिकृत भीड़-प्रबंधन टीम द्वारा बताये गए वैकल्पिक प्रवेश द्वार और मार्ग का पालन करें।",
+                issuer: "नमूना भीड़ प्रबंधन सूचना"
+            },
+            "demo-002": {
+                title: "परिवहन मार्ग परिवर्तन सूचना",
+                location: "नासिक–त्र्यंबकेश्वर मार्ग",
+
+                action: "वास्तविक उपयोग के दौरान, संबंधित यातायात प्राधिकरण द्वारा पुष्टि किए गए वैकल्पिक मार्ग का ही उपयोग करें।",
+                issuer: "नमूना यातायात सलाह"
+            },
+            "demo-003": {
+                title: "फर्जी VIP दर्शन लिंक से सावधान",
+                location: "ऑनलाइन पोर्टल और मैसेजिंग समूह",
+
+                action: "असत्यापित लिंक से भुगतान न करें और OTP साझा न करें। संदिग्ध धोखाधड़ी की सूचना उचित आधिकारिक माध्यम से दें।",
+                issuer: "नमूना साइबर सुरक्षा सूचना"
+            },
+            "demo-004": {
+                title: "तीर्थयात्री शटल सेवा अपडेट",
+                location: "निर्धारित पार्किंग और शटल क्षेत्र",
+
+                action: "वास्तविक उपयोग के दौरान, परिवहन संचालक द्वारा पुष्टि किए गए बोर्डिंग पॉइंट और समय का पालन करें।",
+                issuer: "नमूना परिवहन सूचना"
+            }
+        }
+    },
+
+    mr: {
+        warning: "चेतावणी",
+        advisory: "सल्ला",
+        emergency: "आणीबाणी",
+        info: "माहिती",
+        bulletin: "नमुना सूचना",
+        recommendedAction: "सुचवलेली कृती",
+        source: "स्रोत:",
+        simulated: "● नमुना — थेट माहिती नाही",
+        empty: "या प्रकारात कोणतीही सूचना नाही.",
+ alerts: {
+            "demo-001": {
+                title: "रामकुंडजवळ गर्दीच्या हालचालींबाबत सूचना",
+                location: "रामकुंड घाट परिसर",
+
+                action: "प्रत्यक्ष वापरात, अधिकृत गर्दी व्यवस्थापन पथकाने जाहीर केलेल्या पर्यायी प्रवेशद्वाराचा आणि मार्गाचा वापर करा.",
+                issuer: "नमुना गर्दी व्यवस्थापन सूचना"
+            },
+            "demo-002": {
+                title: "वाहतूक मार्गातील बदलाची सूचना",
+                location: "नाशिक–त्र्यंबकेश्वर मार्ग",
+
+                action: "प्रत्यक्ष वापरात, संबंधित वाहतूक प्राधिकरणाने निश्चित केलेल्या पर्यायी मार्गाचाच वापर करा.",
+                issuer: "नमुना वाहतूक सूचना"
+            },
+            "demo-003": {
+                title: "बनावट VIP दर्शन लिंकपासून सावध रहा",
+                location: "ऑनलाइन पोर्टल आणि मेसेजिंग गट",
+
+                action: "अप्रमाणित लिंकद्वारे पैसे भरू नका किंवा OTP शेअर करू नका. संशयास्पद फसवणुकीची माहिती योग्य अधिकृत माध्यमातून द्या.",
+                issuer: "नमुना सायबर सुरक्षा सूचना"
+            },
+            "demo-004": {
+                title: "यात्रेकरू शटल सेवेबाबत अपडेट",
+                location: "नियोजित पार्किंग आणि शटल परिसर",
+
+                action: "प्रत्यक्ष वापरात, वाहतूक सेवा पुरवठादाराने निश्चित केलेले चढण्याचे ठिकाण आणि वेळ वापरा.",
+                issuer: "नमुना वाहतूक माहिती"
+            }
+        }
+    }
+};
+
+
+function renderAlerts() {
+
+
+
+    const language = localStorage.getItem("kumbhLanguage") || "en";
+    const t = alertTranslations[language] || {};
+    const translatedAlerts = t.alerts || {};
+
+    const filteredAlerts = simulatedAlerts.filter(alert =>
+        currentFilter === "all" ||
+        alert.category === currentFilter
+    );
+
+    const labels = {
+        en: {
+            count: n => `${n} simulated alert${n === 1 ? "" : "s"}`,
+            empty: "No alerts in this category.",
+            bulletin: "SIMULATED BULLETIN",
+            action: "RECOMMENDED ACTION",
+            source: "Source:",
+            status: "● SIMULATED — NOT LIVE",
+            severity: {
+                warning: "WARNING",
+                advisory: "ADVISORY",
+                emergency: "EMERGENCY",
+                info: "INFORMATION"
+            }
+        },
+        hi: {
+            count: n => `${n} नमूना अलर्ट`,
+            empty: "इस श्रेणी में कोई अलर्ट नहीं है।",
+            bulletin: "नमूना सूचना",
+            action: "सुझाई गई कार्रवाई",
+            source: "स्रोत:",
+            status: "● नमूना — लाइव नहीं",
+            severity: {
+                warning: "चेतावनी",
+                advisory: "सुझाव",
+                emergency: "आपातकाल",
+                info: "जानकारी"
+            }
+        },
+        mr: {
+            count: n => `${n} नमुना सूचना`,
+            empty: "या प्रकारात कोणतीही सूचना नाही.",
+            bulletin: "नमुना सूचना",
+            action: "सुचवलेली कृती",
+            source: "स्रोत:",
+            status: "● नमुना — थेट माहिती नाही",
+            severity: {
+                warning: "चेतावणी",
+                advisory: "सल्ला",
+                emergency: "आणीबाणी",
+                info: "माहिती"
+            }
+        }
+    };
+
+    const text = labels[language] || labels.en;
+
+    const countText = text.count(filteredAlerts.length);
+
+alertsCount.textContent =
+    (language === "hi" || language === "mr")
+        ? countText.replace(/[0-9]/g, digit =>
+    "०१२३४५६७८९"[Number(digit)]
+)
+        : countText;
+
+    if (filteredAlerts.length === 0) {
+        alertsList.innerHTML =
+            `<div class="alerts-empty">${escapeHTML(text.empty)}</div>`;
+        return;
+    }
+
+    alertsList.innerHTML = filteredAlerts.map(alert => {
+        const translated = translatedAlerts[alert.id] || alert;
+
+        return `
+            <article class="alert-card"
+                data-severity="${escapeHTML(alert.severity)}">
+
+                <div class="alert-topline">
+                    <div class="alert-meta">
+                        <span class="alert-badge ${escapeHTML(alert.severity)}">
+                            ${escapeHTML(text.severity[alert.severity] || alert.severity.toUpperCase())}
+                        </span>
+                        <span>${escapeHTML(text.bulletin)}</span>
+                    </div>
+
+                    <span class="alert-location">
+                        📍 ${escapeHTML(translated.location)}
+                    </span>
+                </div>
+
+                <h2>${escapeHTML(translated.title)}</h2>
+
+
+
+                <div class="alert-action">
+                    <strong>${escapeHTML(text.action)}</strong>
+                    ${escapeHTML(translated.action)}
+                </div>
+
+                <div class="alert-footer">
+                    <span>${escapeHTML(text.source)}
+                        <strong>${escapeHTML(translated.issuer)}</strong>
+                    </span>
+                    <span class="alert-source-status">
+                        ${escapeHTML(text.status)}
+                    </span>
+                </div>
+            </article>
+        `;
+    }).join("");
+}
+
+
+
+        async function refreshAlerts() {
+            if (isRefreshing) return;
+
+            isRefreshing = true;
+
+            refreshButton.disabled = true;
+            refreshButton.textContent = "↻ Refreshing...";
+
+            try {
+                /*
+                 * Future integration:
+                 * Fetch from your backend, for example:
+                 * const response = await fetch("/api/alerts");
+                 *
+                 * Validate the response before replacing displayed data.
+                 * For now, this uses the local simulated dataset.
+                 */
+                renderAlerts();
+
+                lastSuccessfulUpdate = new Date();
+                const currentLanguage =
+    localStorage.getItem("kumbhLanguage") || "en";
+
+const currentLabels =
+    refreshLabels[currentLanguage] || refreshLabels.en;
+
+const timeText = lastSuccessfulUpdate.toLocaleTimeString(
+    language === "hi" ? "hi-IN" :
+    language === "mr" ? "mr-IN" : "en-IN"
+);
+
+const finalTime =
+    language === "hi"
+        ? convertToDevanagari(timeText)
+        : timeText;
+
+lastUpdated.textContent = t.last + finalTime;
+
+                lastUpdated.textContent =
+                    "Last refreshed: " +
+                    lastSuccessfulUpdate.toLocaleTimeString();
+
+            } catch (error) {
+                console.error("Could not refresh alerts:", error);
+                lastUpdated.textContent =
+                    "Refresh failed. Previous alerts are retained.";
+            } finally {
+                refreshButton.textContent =
+    (refreshLabels[localStorage.getItem("kumbhLanguage") || "en"]
+        || refreshLabels.en).button;
+            }
+        }
+
+        filterButtons.forEach(button => {
+            button.addEventListener("click", () => {
+                currentFilter = button.dataset.filter;
+
+                filterButtons.forEach(filterButton => {
+                    filterButton.classList.toggle(
+                        "active",
+                        filterButton === button
+                    );
+                });
+
+                renderAlerts();
+            });
+        });
+
+        refreshButton.addEventListener("click", refreshAlerts);
+
+        // Future-ready polling: change to 5 * 60 * 1000 for 5 minutes.
+        // Once a live backend is connected, refreshAlerts() must fetch
+        // the latest alerts rather than simply re-rendering local data.
+        refreshAlerts();
+        setInterval(refreshAlerts, 2 * 60 * 1000);
+
+
+async function refreshAlerts() {
+    if (isRefreshing) return;
+
+    isRefreshing = true;
+
+    const language = localStorage.getItem("kumbhLanguage") || "en";
+const t = refreshLabels[language] || refreshLabels.en;
+
+    refreshButton.disabled = true;
+    refreshButton.textContent = t.loading;
+
+    try {
+        /*
+         * Future integration:
+         * Fetch from your backend, for example:
+         * const response = await fetch("/api/alerts");
+         *
+         * Validate the response before replacing displayed data.
+         * For now, this uses the local simulated dataset.
+         */
+        renderAlerts();
+
+        lastSuccessfulUpdate = new Date();
+
+const timeText = lastSuccessfulUpdate.toLocaleTimeString(
+    language === "hi" ? "hi-IN" :
+    language === "mr" ? "mr-IN" : "en-IN"
+);
+
+const finalTime =
+    language === "hi"
+        ? convertToDevanagari(timeText)
+        : timeText;
+
+lastUpdated.textContent = t.last + finalTime;
+
+
+    } catch (error) {
+        console.error("Could not refresh alerts:", error);
+        lastUpdated.textContent =t.error;
+
+    } finally {
+       isRefreshing = false;
+refreshButton.disabled = false;
+
+const latestLanguage =
+    localStorage.getItem("kumbhLanguage") || "en";
+
+const latestLabels =
+    refreshLabels[latestLanguage] || refreshLabels.en;
+
+refreshButton.textContent = latestLabels.button;
+    }
+}
+ </script>
+
+
+<script src="translations.js"></script>
+<script>
+   document.addEventListener("DOMContentLoaded", function () {
+    const selector = document.getElementById("languageSelect");
+
+    if (selector) {
+        selector.addEventListener("change", function () {
+
+            const language = selector.value;
+
+            const labels =
+                refreshLabels[language] || refreshLabels.en;
+
+            // Update refresh button
+            refreshButton.textContent =
+                isRefreshing ? labels.loading : labels.button;
+
+            // Update last refreshed timestamp
+            if (lastSuccessfulUpdate) {
+
+    const timeText = lastSuccessfulUpdate.toLocaleTimeString(
+        language === "hi" ? "hi-IN" :
+        language === "mr" ? "mr-IN" : "en-IN"
+    );
+
+    const formattedTime =
+        language === "hi"
+            ? convertToDevanagari(timeText)
+            : timeText;
+
+    lastUpdated.textContent = labels.last + formattedTime;
+}
+// Refresh translated alert cards
+            renderAlerts();
+        });
+    }
+ renderAlerts();
+});
+</script>
+</body>
+</html>
+
